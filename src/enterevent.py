@@ -13,7 +13,7 @@ from ulauncher.api.shared.action.HideWindowAction import HideWindowAction
 from ulauncher.api.shared.action.RenderResultListAction import RenderResultListAction
 from ulauncher.api.shared.item.ExtensionResultItem import ExtensionResultItem
 
-from utils import error_ulauncher, success_ulauncher
+from src.utils import error_ulauncher, success_ulauncher
 
 
 class ItemEnterEventListener(EventListener):
@@ -24,7 +24,7 @@ class ItemEnterEventListener(EventListener):
     def on_event(self, event, extension):  # type: ignore[override]
 
         data = event.get_data()
-        query = data["query"][0] or ""
+        query = data["query"]
         action = data["action"]
 
         if (not query) and (action != "list"):

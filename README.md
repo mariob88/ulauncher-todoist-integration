@@ -14,6 +14,8 @@ A [Ulauncher](https://ulauncher.io/) extension that brings basic task management
 ## Requirements
 
 - [Ulauncher](https://ulauncher.io/) API version 2.
+- Cairo installed.
+- Python GI installed.
 - Python 3 with the dependencies listed in `requirements.txt`.
 - A Todoist API token. You can generate one by following the [official guide](https://todoist.com/help/articles/find-your-api-token-Jpzx9IIlB).
 
