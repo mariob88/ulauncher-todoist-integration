@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "properties": {
+    "required_api_version": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "developer_name": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "query_debounce": {
+          "type": "number"
+        }
+      },
+      "required": ["query_debounce"],
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties":{
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description":{
+            "type": "string"
+          },
+          "default_value": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "name", "default_value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "required_api_version",
+    "name",
+    "description",
+    "developer_name",
+    "icon",
+    "options",
+    "preferences"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+name: Ulauncher extension release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Zip the release
+        run: zip -r todoist-extension${{ github/ref_name }}.zip .
+
+      - name: Create the release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: todoist-extension${{ github/ref_name }}.zip
+

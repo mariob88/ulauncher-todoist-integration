@@ -1,1 +1,6 @@
-todoist-api-python
+gi==0.8.1
+ginext-core==0.8.1
+todoist-api-python==3.2.1
+httpx2==2.16.2
+PyGObject==3.58.1
+
