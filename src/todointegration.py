@@ -2,8 +2,10 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+import gi
 
-from gi.repository import Notify
+gi.require_version("Notify", "0.7")
+from gi.repository import Notify  # type: ignore
 from httpx2 import HTTPStatusError
 from todoist_api_python.api import TodoistAPI
 from ulauncher.api.client.Extension import Extension
@@ -52,9 +54,9 @@ class todointegration(Extension):
         try:
             _ = td_api.get_tasks(limit=1)
             return td_api
-        except HTTPStatusError as e:
+        except HTTPStatusError:
             logger.exception(
-                f"There was a problem with the connection to the todo api using {todoist_api_token}:\n{e}"
+                f"There was a problem with the connection to the todo api using {todoist_api_token}:\n"
             )
             return None
 

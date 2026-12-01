@@ -52,14 +52,14 @@ class ItemEnterEventListener(EventListener):
             )
 
         elif action == "create":
-            return self.create_task(self.td_api, query, self.icon_path, action)
+            return self.create_task(self.td_api, query[0], self.icon_path, action)
 
         elif action == "list":
             return self.list_tasks(self.td_api, action)
 
         elif action == "update":
             try:
-                id, text = query.split(maxsplit=1)
+                id, text = query[0].split(maxsplit=1)
             except ValueError:
                 return RenderResultListAction(
                     [
@@ -75,13 +75,13 @@ class ItemEnterEventListener(EventListener):
             return self.update_task(self.td_api, id, text, self.icon_path, action)
 
         elif action == "close":
-            return self.close_task(self.td_api, query, self.icon_path, action)
+            return self.close_task(self.td_api, query[0], self.icon_path, action)
 
         elif action == "reopen":
-            return self.reopen_task(self.td_api, query, self.icon_path, action)
+            return self.reopen_task(self.td_api, query[0], self.icon_path, action)
 
         elif action == "delete":
-            return self.delete_task(self.td_api, query, self.icon_path, action)
+            return self.delete_task(self.td_api, query[0], self.icon_path, action)
 
         else:
             return RenderResultListAction(
@@ -115,9 +115,9 @@ class ItemEnterEventListener(EventListener):
 
         except Exception as e:
             desc = (
-                f"Action: {action}. Task: {task_id}. {type(e).__name__}: {e!s}"
+                f"Action: {action}. Task: {task_id}. {type(e).__name__}"
                 if task_id
-                else f"Action: {action}. {type(e).__name__}: {e!s}"
+                else f"Action: {action}. {type(e).__name__}"
             )
             logger.exception(desc)
             return error_ulauncher(desc)
@@ -140,7 +140,7 @@ class ItemEnterEventListener(EventListener):
             return RenderResultListAction(items)
 
         except Exception as e:
-            desc = f"Action: {action}. {type(e).__name__}: {e!s}"
+            desc = f"Action: {action}. {type(e).__name__}"
             logger.exception(desc)
             return error_ulauncher(desc)
 
@@ -159,9 +159,9 @@ class ItemEnterEventListener(EventListener):
 
         except Exception as e:
             desc = (
-                f"Action: {action}. Task: {task_id}. {type(e).__name__}: {e!s}"
+                f"Action: {action}. Task: {task_id}. {type(e).__name__}"
                 if task_id
-                else f"Action: {action}. {type(e).__name__}: {e!s}"
+                else f"Action: {action}. {type(e).__name__}"
             )
             logger.exception(desc)
             return error_ulauncher(desc)
@@ -179,9 +179,9 @@ class ItemEnterEventListener(EventListener):
 
         except Exception as e:
             desc = (
-                f"Action: {action}. Task: {task_id}. {type(e).__name__}: {e!s}"
+                f"Action: {action}. Task: {task_id}. {type(e).__name__}"
                 if task_id
-                else f"Action: {action}. {type(e).__name__}: {e!s}"
+                else f"Action: {action}. {type(e).__name__}"
             )
             logger.exception(desc)
             return error_ulauncher(desc)
@@ -199,9 +199,9 @@ class ItemEnterEventListener(EventListener):
 
         except Exception as e:
             desc = (
-                f"Action: {action}. Task: {task_id}. {type(e).__name__}: {e!s}"
+                f"Action: {action}. Task: {task_id}. {type(e).__name__}"
                 if task_id
-                else f"Action: {action}. {type(e).__name__}: {e!s}"
+                else f"Action: {action}. {type(e).__name__}"
             )
             logger.exception(desc)
             return error_ulauncher(desc)
@@ -219,9 +219,10 @@ class ItemEnterEventListener(EventListener):
 
         except Exception as e:
             desc = (
-                f"Action: {action}. Task: {task_id}. {type(e).__name__}: {e!s}"
+                f"Action: {action}. Task: {task_id}. {type(e).__name__}"
                 if task_id
-                else f"Action: {action}. {type(e).__name__}: {e!s}"
+                else f"Action: {action}. {type(e).__name__}"
             )
             logger.exception(desc)
             return error_ulauncher(desc)
+

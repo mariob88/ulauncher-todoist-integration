@@ -16,7 +16,6 @@ class KeywordQueryEventListener(EventListener):
     def on_event(self, event, extension) -> RenderResultListAction:  # type: ignore[override]
         query = event.get_argument() or ""
 
-        logger.error(f"Query is {query}")
         if not query or query is None:
             return extension.menu()
 
