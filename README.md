@@ -47,6 +47,10 @@ Invoke the extension by typing the configured keyword (for example `todo`) follo
 
 Typing only the keyword shows the main menu with all available actions.
 
+Actions are confirmed before they run: after typing the command, the matching result is displayed, and pressing Enter executes the operation against the Todoist API. For `create` and `update`, the window stays open afterwards, so the arguments can still be completed before confirming. For `close`, `reopen`, and `delete`, the window closes once the operation runs.
+
+If the API token is missing or invalid, the extension reports an `API KEY error` result instead of contacting the Todoist API. Correct the token in the extension preferences; it is validated again the next time the extension starts.
+
 ## Project Structure
 
 ```
@@ -56,21 +60,22 @@ src/
   todointegration.py  Extension setup, API validation, and main menu
   queryevent.py       Keyword query handling and action routing
   enterevent.py       Task operations against the Todoist API
-  Utils.py            Shared success and error result helpers
+  utils.py            Shared success and error result helpers
 images/               Icons used by the extension
 ```
 
 ## Checks
 
-The project is checked with [Ruff](https://docs.astral.sh/ruff/) for linting and formatting, and [mypy](https://mypy-lang.org/) for static type checking. The manifest is validated against `manifest_schema.json`.
+The project is checked with [Ruff](https://docs.astral.sh/ruff/) for linting and formatting, and [mypy](https://mypy-lang.org/) for static type checking. The manifest is validated against `manifest_schema.json` with the `json` command provided by [json-spec](https://pypi.org/project/json-spec/).
 
 ```bash
 ruff check .
 ruff format --check
 mypy src/
+json validate --schema-file=manifest_schema.json --document-file=manifest.json
 ```
 
-Continuous integration runs these checks on every pull request. Tagged releases (`v*.*.*`) are packaged and published automatically through the release workflow.
+Static type checking resolves the Ulauncher imports against a local clone of the [Ulauncher](https://github.com/Ulauncher/ulauncher) repository checked out as a sibling directory (`../ulauncher-api`), as configured in `mypy.ini` and `pyrightconfig.json`. Continuous integration runs these checks on every pull request, adding `--follow-imports=skip` to mypy since no sibling checkout is available. Tagged releases (`v*.*.*`) are packaged and published automatically through the release workflow.
 
 ## Contributing
 
